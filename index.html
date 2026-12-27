@@ -41,8 +41,8 @@
 <dialog id="cameraDialog" aria-labelledby="cameraTitle"><div class="head"><h2 id="cameraTitle">Capture UPI receipt</h2><button class="close" type="button" id="cameraClose" aria-label="Close camera">×</button></div><video id="cameraVideo" class="camera-video" autoplay muted playsinline hidden></video><p id="cameraStatus" class="camera-status" role="status">Allow camera access to take a photo.</p><div class="camera-actions"><button type="button" id="nativeCamera" class="btn-secondary">Use device camera</button><button type="button" id="capturePhoto" class="btn" disabled>Capture photo</button></div><p class="tiny">The camera stops when you capture or close this window. Nothing is uploaded until you submit your payment.</p></dialog>
 <script>
 "use strict";
-// Replace the placeholder with your deployed Apps Script /exec URL.
-const API_URL="https://script.google.com/macros/s/AKfycbxTJTToHaKbPjE0kWz2Dyw8vZFN5k4e_L--xZyHMFWFM0wT2SVH5MfgAKxREU1DVZzB/exec";
+// Replace the placeholder with your deployed Apps Script /exec .
+const API_URL="https://script.google.com/macros/s/AKfycbxo8KpblTI7B8cFAM6uk163vqX3518P-Yp3951nJoknuwCyGIXQe5A_EEXMyVloYKlz/exec";
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])), inr=v=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2,minimumFractionDigits:0}).format(v), money=v=>v===""||v==null?"Not entered":inr(Number(v)), sum=(a,f)=>a.reduce((x,r)=>x+(Number(f(r))||0),0), total=(a,f)=>Math.round(sum(a,f)*100)/100, uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2)+"-request";
 const periods={"Sep–Dec 2026":["Sep 2026","Oct 2026","Nov 2026","Dec 2026"],"Jan–Jun 2027":["Jan 2027","Feb 2027","Mar 2027","Apr 2027","May 2027","Jun 2027"],"Party 2026":["Party 2026"]};
 let key="",data=null,busy=false,fundForExpense="",payId=null,expId=null,detailScope=null,receiptFile=null,previewUrl=null,cameraStream=null,cameraAttempt=0,capturePending=false;
